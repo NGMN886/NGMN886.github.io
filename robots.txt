@@ -1,4 +1,6 @@
 User-agent: *
-Disallow: /_astro/
+Disallow: /
+Allow: /$
+Allow: /posts/
 
 Sitemap: https://ngmn886.github.io/sitemap-index.xml
