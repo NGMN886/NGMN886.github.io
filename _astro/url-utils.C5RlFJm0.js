@@ -1,1 +1,0 @@
-import"./translation.DKi66R1D.js";import"./config.DjfxIDuG.js";import"./date-utils.CKY5KUGS.js";function i(r,e){return r.replace(/^\/|\/$/g,"").toLowerCase()===e.replace(/^\/|\/$/g,"").toLowerCase()}function t(...r){return r.join("/").replace(/\/+/g,"/")}function p(r){return t("","/",r)}export{p as n,i as t};
