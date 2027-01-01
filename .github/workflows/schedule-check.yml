@@ -1,0 +1,30 @@
+name: Check Scheduled Posts
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-scheduled-posts
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check due posts and trigger deploy
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+        run: node .github/scripts/schedule-check.mjs
